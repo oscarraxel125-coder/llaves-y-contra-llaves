@@ -1,0 +1,556 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Llaves y Contra Llaves - La Pasión Se Grita</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700;800;900&family=Montserrat:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rojo-principal: #b20612;
+            --rojo-secundario: #ED1E79;
+            --negro-rayo: #000000;
+            --gris-oscuro: #111111;
+            --blanco-mistico: #FFFFFF;
+            --gris-claro: #f4f4f4;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #222;
+            line-height: 1.7;
+            background-color: var(--blanco-mistico);
+        }
+
+        h1, h2, h3, h4, .logo a {
+            font-family: 'League Spartan', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+      
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 5%;
+            background: linear-gradient(135deg, var(--negro-rayo) 0%, var(--rojo-principal) 100%);
+            color: var(--blanco-mistico);
+            border-bottom: 4px solid var(--negro-rayo);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--blanco-mistico);
+            font-weight: 600;
+            font-size: 0.95em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--rojo-secundario);
+        }
+
+        .cta-button {
+            background-color: var(--negro-rayo); 
+            color: var(--blanco-mistico);
+            padding: 10px 22px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 700;
+            text-transform: uppercase;
+            border: 2px solid var(--negro-rayo);
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            background-color: var(--rojo-principal);
+            border-color: var(--blanco-mistico);
+            color: var(--blanco-mistico);
+        }
+
+        .cta-button2 {
+            background-color: var(--rojo-principal); 
+            color: var(--blanco-mistico);
+            padding: 10px 22px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 700;
+            text-transform: uppercase;
+            border: 2px solid var(--rojo-principal);
+            transition: all 0.3s ease;
+            display: inline-block;
+            margin-left: 10px;
+        }
+
+        .cta-button2:hover {
+            background-color: var(--negro-rayo);
+            border-color: var(--negro-rayo);
+        }
+
+        .logo a {
+            font-weight: 900;
+            font-size: 2.8em;
+            color: var(--blanco-mistico);
+            text-decoration: none;
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 0px var(--negro-rayo);
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 60px 5% 40px 5%;
+            background: radial-gradient(circle at top, #ffffff 0%, #f2f2f2 100%);
+            color: var(--negro-rayo);
+        }
+
+        .hero h1 {
+            font-size: 3.8em;
+            font-weight: 900;
+            color: var(--negro-rayo);
+            margin: 0 0 10px 0;
+            line-height: 1.1;
+        }
+
+        .hero > p {
+            font-style: italic;
+            font-size: 1.25em;
+            color: var(--rojo-principal);
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        .botonauto {
+            display: inline-block;
+            background-color: var(--negro-rayo);
+            text-decoration: none;		
+            color: var(--blanco-mistico);
+            padding: 12px 30px;
+            text-align: center;
+            border-radius: 4px;
+            font-family: 'League Spartan', sans-serif;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .botonauto:hover {
+            background-color: var(--rojo-principal);
+            transform: translateY(-2px);
+        }
+
+        .cuadro2 {
+            background-color: var(--negro-rayo);
+            padding: 8px;
+            width: 100%;
+            max-width: 1300px;
+            height: 550px;
+            margin: 35px auto;
+            border-radius: 6px;
+            border: 3px solid var(--rojo-principal);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+            box-sizing: border-box;
+        }
+
+        .image-container {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            border-radius: 3px;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        .quote-box {
+            background-color: var(--negro-rayo);
+            color: var(--blanco-mistico);
+            padding: 40px 5%;
+            max-width: 1000px;
+            margin: 40px auto;
+            text-align: center;
+            border-left: 8px solid var(--rojo-principal);
+            border-right: 8px solid var(--rojo-principal);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .quote-box p:first-child {
+            font-family: 'League Spartan', sans-serif;
+            font-size: 1.5em;
+            font-weight: 800;
+            color: var(--blanco-mistico);
+            margin-top: 0;
+            text-transform: uppercase;
+        }
+
+        .quote-box p:last-child {
+            margin-bottom: 0;
+            color: #e0e0e0;
+        }
+
+        .section {
+            padding: 60px 8%;
+            margin-bottom: 0;
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            background-color: var(--blanco-mistico);
+            border-top: 1px solid #e5e5e5;
+        }
+
+        .section-right-img {
+            flex-direction: row-reverse;
+        }
+
+        .section-content {
+            flex: 1.4;
+            text-align: justify;
+        }
+
+        .section-content h2 {
+            font-size: 2.5em;
+            color: var(--rojo-principal);
+            margin-top: 0;
+            border-bottom: 3px solid var(--negro-rayo);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        .section-image-container {
+            flex: 1;
+            max-width: 38%;
+        }
+
+        .section-image-container img {
+            width: 100%;
+            height: 420px;
+            display: block;
+            border: 5px solid var(--negro-rayo);
+            outline: 3px solid var(--rojo-principal);
+            outline-offset: 4px;
+            border-radius: 4px;
+            object-fit: cover;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .flag-section {
+            text-align: left;
+            padding: 60px 8%;
+            background-color: var(--gris-claro);
+            border-top: 3px solid var(--negro-rayo);
+        }
+
+        .flag-section h2 {
+            font-size: 2.5em;
+            color: var(--negro-rayo);
+            margin-top: 0;
+            border-left: 6px solid var(--rojo-principal);
+            padding-left: 15px;
+        }
+
+        .cuadro3 {
+            background-color: var(--negro-rayo);
+            padding: 8px;
+            width: 100%;
+            max-width: 1300px;
+            height: 500px;
+            margin: 30px auto;
+            border-radius: 6px;
+            border: 3px solid var(--rojo-principal);
+            overflow: hidden;
+            box-sizing: border-box;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+        }
+
+        .cuadro3 img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            border-radius: 3px;
+        }
+
+        .flag-section p strong {
+            font-family: 'League Spartan', sans-serif;
+            font-size: 1.8em;
+            color: var(--rojo-principal);
+            display: block;
+            margin-top: 25px;
+            letter-spacing: 1px;
+        }
+       
+        .contactos {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            padding: 60px 8%;
+            background-color: var(--blanco-mistico);
+        }
+
+        .contactos h2 {
+            width: 100%;
+            text-align: center;
+            font-size: 2.5em;
+            color: var(--negro-rayo);
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        .contacto-card {
+            flex: 1;
+            min-width: 250px;
+            max-width: 320px;
+            text-align: center;
+            background-color: var(--gris-claro);
+            padding: 30px 20px;
+            border-radius: 6px;
+            border-top: 5px solid var(--rojo-principal);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .contacto-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .contacto-card img {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            border: 4px solid var(--negro-rayo);
+            background-color: #ccc;
+            margin-bottom: 15px;
+            object-fit: cover;
+        }
+
+        .contacto-card h3 {
+            margin: 10px 0 5px 0;
+            font-size: 1.4em;
+            color: var(--negro-rayo);
+        }
+
+        .contacto-card p:nth-of-type(1) {
+            color: var(--rojo-principal);
+            font-weight: 700;
+            margin: 0 0 10px 0;
+        }
+
+        .contacto-card p:nth-of-type(2) {
+            color: #444;
+            font-size: 0.95em;
+            margin: 0;
+        }
+
+        .call-to-action-footer {
+            background: linear-gradient(90deg, var(--negro-rayo) 0%, var(--rojo-principal) 100%);
+            color: var(--blanco-mistico);
+            padding: 40px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 4px solid var(--negro-rayo);
+        }
+
+        .call-to-action-footer h3 {
+            font-size: 2.2em;
+            margin: 0;
+        }
+
+        .footer-nav {
+            background-color: var(--gris-oscuro);
+            color: var(--blanco-mistico);
+            padding: 45px 8%;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+            font-size: 0.9em;
+        }
+
+        .footer-col {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .footer-col h4 {
+            margin-top: 0;
+            font-size: 1.2em;
+            color: var(--rojo-principal);
+            margin-bottom: 15px;
+        }
+
+        .footer-col a {
+            display: block;
+            color: #cccccc;
+            text-decoration: none;
+            margin-bottom: 8px;
+            transition: color 0.2s ease;
+        }
+
+        .footer-col a:hover {
+            color: var(--blanco-mistico);
+        }
+
+        .footer-col p {
+            color: #cccccc;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .section {
+                flex-direction: column;
+            }
+            .section-image-container {
+                max-width: 100%;
+            }
+            .call-to-action-footer {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo"><a href="#">LCL</a></div>
+        <nav>
+            <a href="articulo.html">Historia</a>
+            <a href="shop.html">Tienda</a>
+            <a href="about.html">Contacto</a>
+            <a href="carrito.html" class="cta-button">Carrito</a>
+        </nav>
+    </header>
+	
+    <main>
+        <section class="hero">
+            <h1>Llaves y Contra Llaves</h1>
+            <p>"Donde cada llave se convierte en historia."</p>
+            <div>
+                <a href="shop.html" class="botonauto">Tienda</a>
+            </div>
+				
+            <div class="cuadro2">
+                <div class="image-container">
+                    <img src="fotos/foto1.jpg" alt="Llaves y Contra Llaves"> 
+                </div>
+            </div>
+
+            <div class="quote-box">
+                <p>"Inmortalizamos cada llave dentro del cuadrilátero y proyectamos la mejor imagen de tu empresa."</p>
+                <p>En Llaves y Contrallaves, somos una agencia de fotografía y comunicación visual que nace con una propuesta única: unir dos mundos que, aunque parecen opuestos, comparten exactamente la misma esencia de disciplina, estrategia y carácter —la intensidad de la lucha libre y la solidez del entorno corporativo</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-content">
+                <h2>¿QUIÉNES SOMOS?</h2>
+                <p>Somos más que una página de luchas — somos una comunidad que vive y respira por la lucha libre.</p>
+                <p>Entendemos que hoy en día la imagen lo es todo. Ya sea arriba de un cuadrilátero o dentro de una sala de juntas, la forma en que te presentas ante el mundo define tu impacto y tu credibilidad. Por eso, nuestro enfoque va más allá de simplemente "tomar fotos": nos especializamos en construir identidad visual, capturar momentos irrepetibles y proyectar el verdadero valor de cada persona, atleta, promotora o empresa que confía en nuestro lente.</p>
+                <p>La lucha libre no muere. Evoluciona.</p>
+            </div>
+            <div class="section-image-container">
+                <img src="fotos/foto2.jpg" alt="Auto deportivo amarillo en un parking"> 
+            </div>
+        </section>
+        
+        <section class="flag-section">
+            <h2>¿NUESTRA MISIÓN?</h2>
+            <div class="cuadro3">
+                <img src="fotos/foto3.jpg" alt="Nuestra Misión - Llaves y Contrallaves">
+            </div>
+            <p>En Llaves y Contrallaves, nuestra misión es capturar la esencia, fuerza e identidad de nuestros clientes a través de la fotografía profesional de alta calidad. Nos dedicamos a inmortalizar la pasión, el dinamismo y la emoción de la lucha libre tanto profesional como amateur, al mismo tiempo que brindamos a empresas y marcas la solidez visual que necesitan para destacar en su mercado. Transformamos cada evento, persona y concepto en una declaración visual impactante, auténtica y memorable.</p>
+            <p><strong>VISIÓN</strong></p>
+            <p>"Ser la agencia fotográfica y de comunicación visual de referencia a nivel nacional, reconocida por elevar la imagen del pancracio mexicano desde las funciones independientes hasta el plano profesional y por consolidarse como el aliado estratégico ideal para las empresas que buscan proyectar liderazgo, autenticidad e impacto visual. Aspiramos a ser el punto de encuentro donde la tradición del deporte espectáculo y la excelencia corporativa se inmortalizan con el más alto estándar creativo."</p>
+            <p>La lucha libre no es solo un estilo… es el pulso que nos mueve.</p>
+            <div><br>
+                <a href="shop.html" class="cta-button">Tienda</a>
+                <a href="abaut.html" class="cta-button2">Contacto</a>
+            </div>
+        </section>
+
+        <section class="contactos">
+            <h2>Contactos</h2>
+            <div class="contacto-card">
+                <img src="fotos/foto5.jpg" alt="Mi Rey JDM"> 
+                <h3>Mi Rey AAA</h3>
+                <p>@MiReyAAA</p>
+                <p>Fotografo de Llaves.</p>
+            </div>
+            <div class="contacto-card">
+                <img src="foto4.jpg" alt="La Reina de la JDM"> 
+                <h3>La Reina de la lucha libre</h3>
+                <p>@LaReinalucha</p>
+                <p>Especialista en fotografia y equipo de lucha.</p>
+            </div>
+            <div class="contacto-card">
+                <img src="fotos/foto4.jpg" alt="La Madre"> 
+                <h3>La Madre</h3>
+                <p>@LaMadre</p>
+                <p>Gestora de la comunidad.</p>
+            </div>
+        </section>
+    </main>
+    
+    <footer class="call-to-action-footer">
+        <h3>¿Estás listos?</h3>
+        <div>
+            <a href="shop.html" class="cta-button" style="background-color: white; color: #b20612; border: 2px solid white;">Merch</a>
+            <a href="articulo.html" class="cta-button" style="background-color: #000000; border-color: #000000; margin-left: 10px;">Historia</a>
+        </div>
+    </footer>
+
+    <footer class="footer-nav">
+        <div class="footer-col">
+            <h4>Llaves y Contra Llaves</h4>
+            <a href="https://www.facebook.com/LlavesYContraLlaves?locale=es_LA">Facebook</a>
+            <a href="shop.html">Tienda</a>
+            <a href="https://www.instagram.com/llavesycontrallaves/">Instagram</a>
+        </div>
+        <div class="footer-col">
+            <h4>Legal</h4>
+            <a href="#">Términos</a>
+            <a href="#">Política de privacidad</a>
+            <a href="#">Aviso legal</a>
+        </div>
+        <div class="footer-col">
+            <h4>Recursos</h4>
+            <a href="about.html">Preguntas frecuentes</a>
+            <a href="about.html">Soporte</a>
+            <a href="about.html">Contacto</a>
+        </div>
+        <div class="footer-col">
+            <h4>Social</h4>
+            <p>Iconos...</p> 
+        </div>
+    </footer>
+</body>
+</html>
+
+```

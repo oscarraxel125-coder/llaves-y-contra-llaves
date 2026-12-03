@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Historia de Llaves y Contrallaves | Llaves y Contrallaves</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700;800;900&family=Montserrat:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rojo-principal: #b20612;
+            --rojo-secundario: #ED1E79;
+            --negro-rayo: #000000;
+            --gris-oscuro: #111111;
+            --blanco-mistico: #FFFFFF;
+            --gris-claro: #f4f4f4;
+        }
+
+        /* CSS Base adaptado a Llaves y Contrallaves */
+        body {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #222;
+            line-height: 1.7;
+            background-color: var(--gris-claro);
+        }
+
+        h1, h2, h3, h4, h5, .logo a {
+            font-family: 'League Spartan', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 5%;
+            background: linear-gradient(135deg, var(--negro-rayo) 0%, var(--rojo-principal) 100%);
+            color: var(--blanco-mistico);
+            border-bottom: 4px solid var(--negro-rayo);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+        }
+
+        .logo a {
+            font-weight: 900;
+            font-size: 2.2em;
+            color: var(--blanco-mistico);
+            text-decoration: none;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 0px var(--negro-rayo);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--blanco-mistico);
+            font-weight: 600;
+            font-size: 0.95em;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--rojo-secundario);
+        }
+
+        .cta-button {
+            background-color: var(--blanco-mistico); 
+            color: var(--rojo-principal);
+            padding: 9px 18px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-family: 'League Spartan', sans-serif;
+            font-weight: 800;
+            border: 2px solid var(--blanco-mistico);
+            transition: all 0.25s ease;
+        }
+
+        .cta-button:hover {
+            background-color: var(--negro-rayo);
+            color: var(--blanco-mistico);
+            border-color: var(--negro-rayo);
+        }
+
+        .hero {
+            text-align: left;
+            padding: 50px 5% 25px 5%;
+            max-width: 960px;
+            margin: 0 auto;
+            color: var(--negro-rayo);
+        }
+
+        .hero h1 {
+            font-size: 2.6em;
+            font-weight: 900;
+            color: var(--negro-rayo);
+            margin: 0 0 15px 0;
+            line-height: 1.15;
+            border-left: 6px solid var(--rojo-principal);
+            padding-left: 16px;
+        }
+
+        .botonauto p {
+            display: inline-block;
+            background-color: var(--negro-rayo);
+            color: var(--blanco-mistico);
+            padding: 8px 18px;
+            border-radius: 4px;
+            font-family: 'League Spartan', sans-serif;
+            font-weight: 800;
+            font-size: 1em;
+            letter-spacing: 1px;
+            margin: 0;
+        }
+
+        .main-content {
+            max-width: 900px;
+            margin: 0 auto 60px auto;
+            padding: 40px 35px;
+            background-color: var(--blanco-mistico);
+            border: 3px solid var(--negro-rayo);
+            border-top: 6px solid var(--rojo-principal);
+            border-radius: 6px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+        }
+
+        .main-content > p {
+            font-family: 'League Spartan', sans-serif;
+            font-weight: 800;
+            font-size: 1.2em;
+            color: var(--rojo-principal);
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+        .featured-image-container {
+            margin-bottom: 30px;
+            border: 4px solid var(--negro-rayo);
+            outline: 3px solid var(--rojo-principal);
+            outline-offset: 3px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .featured-image-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .article-section {
+            margin-bottom: 45px;
+        }
+
+        .article-section h2 {
+            font-size: 2em;
+            color: var(--negro-rayo);
+            border-bottom: 3px solid var(--rojo-principal);
+            padding-bottom: 6px;
+            margin-bottom: 20px;
+        }
+
+        .article-section h3 p {
+            font-family: 'League Spartan', sans-serif;
+            font-size: 1.4em;
+            color: var(--rojo-principal);
+            margin: 28px 0 6px 0;
+        }
+
+        .article-section h5 p {
+            font-family: 'Montserrat', sans-serif;
+            font-style: italic;
+            font-weight: 700;
+            font-size: 1.15em;
+            color: var(--negro-rayo);
+            background-color: var(--gris-claro);
+            border-left: 5px solid var(--rojo-principal);
+            padding: 12px 16px;
+            margin: 0 0 18px 0;
+            text-transform: none;
+            letter-spacing: 0;
+        }
+
+        .article-section p {
+            text-align: justify;
+            margin-bottom: 16px;
+        }
+
+        .philosophy-section {
+            display: flex;
+            gap: 25px;
+            align-items: flex-start;
+            background-color: var(--gris-claro);
+            padding: 20px;
+            border-left: 5px solid var(--negro-rayo);
+            border-radius: 4px;
+        }
+
+        .philosophy-section .text-content p {
+            white-space: pre-line;
+            margin: 0;
+        }
+
+        /* Artículos Relacionados */
+        .related-articles {
+            padding: 35px 0 10px 0;
+            border-top: 3px solid var(--negro-rayo);
+        }
+
+        .related-articles h2 {
+            text-align: center;
+            color: var(--negro-rayo);
+            border-bottom: 3px solid var(--rojo-principal);
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+            font-size: 1.8em;
+        }
+
+        .cards-container {
+            display: flex;
+            gap: 20px;
+            justify-content: space-between;
+        }
+
+        .article-card {
+            flex: 1;
+            background-color: var(--blanco-mistico);
+            border: 2px solid var(--negro-rayo);
+            border-top: 5px solid var(--rojo-principal);
+            border-radius: 6px;
+            overflow: hidden;
+            text-align: center;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.25s ease;
+        }
+
+        .article-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .article-card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            display: block;
+            border-bottom: 2px solid var(--negro-rayo);
+        }
+
+        .article-card-content {
+            padding: 14px 10px;
+        }
+
+        .article-card-content h4 {
+            margin: 6px 0 4px 0;
+            color: var(--negro-rayo);
+            font-size: 1.1em;
+        }
+
+        .article-card-content p {
+            font-size: 0.9em;
+            color: var(--rojo-principal);
+            font-weight: 600;
+            margin: 4px 0 0 0;
+        }
+
+        /* Footer de navegación */
+        .footer-nav {
+            background-color: var(--gris-oscuro);
+            color: var(--blanco-mistico);
+            padding: 40px 5%;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 25px;
+            font-size: 0.9em;
+            border-top: 5px solid var(--rojo-principal);
+        }
+
+        .footer-col {
+            flex: 1;
+            min-width: 160px;
+            padding: 0 10px;
+        }
+
+        .footer-col h4 {
+            margin-top: 0;
+            color: var(--rojo-principal);
+            font-size: 1.15em;
+            margin-bottom: 12px;
+        }
+
+        .footer-col a {
+            display: block;
+            color: #cccccc;
+            text-decoration: none;
+            margin-bottom: 7px;
+            transition: color 0.2s ease;
+        }
+
+        .footer-col a:hover {
+            color: var(--blanco-mistico);
+        }
+
+        .footer-bottom {
+            background-color: var(--negro-rayo);
+            color: #999;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85em;
+            border-top: 1px solid #222;
+        }
+
+        .social-icons {
+            color: var(--blanco-mistico);
+            margin-right: 14px;
+            text-decoration: none;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .social-icons:hover {
+            color: var(--rojo-principal);
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .hero h1 {
+                font-size: 2em;
+            }
+            .main-content {
+                padding: 25px 18px;
+            }
+            .cards-container {
+                flex-direction: column;
+            }
+            .footer-bottom {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo"><a href="index.html">LCL</a></div>
+        <nav>
+            <a href="index.html">Inicio</a>
+            <a href="shop.html">Tienda</a>
+            <a href="about.html">Contacto</a>
+            <a href="carrito.html" class="cta-button">Carrito</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>¡Les enseño un poco del detrás de cámaras visual de Llaves y Contrallaves! 🤼‍♂️📸</h1>
+            <div class="botonauto">
+                <p>La Historia de Llaves</p>
+            </div>
+        </section>
+        
+        <article class="main-content">
+            
+            <p>Logo</p>
+            <div class="featured-image-container">
+                <img src="fotos/foto6.jpg" alt="Isologotipo y estética de Llaves y Contrallaves">
+            </div>
+
+            <section class="article-section">
+                <p>El logotipo de "Llaves y Contrallaves" funciona exitosamente porque comunica al instante que la marca está profundamente inmersa en el mundo de la lucha libre, con un enfoque en la calidad técnica, la historia del pancracio y la pasión del espectáculo. Es un logo que inspira confianza y respeto tanto a los atletas que buscan una sesión de fotos profesional como a los promotores que necesitan cobertura de eventos de alto nivel.</p>
+
+                <h3><p>Slogan</p></h3>
+                <h5><p>"Donde cada llave se convierte en historia"</p></h5>
+                
+                <p>"Donde cada llave se convierte en historia" encapsula perfectamente la esencia de la lucha libre al trascender la simple acción deportiva para convertirla en una narrativa viva y épica de esfuerzo, técnica y rivalidad sobre la lona. Funciona como un puente entre la fugacidad del cuadrilátero —donde los lances y las caídas ocurren en milisegundos— y la posteridad, garantizando que el sudor, las máscaras y la pasión de cada atleta queden inmortalizados. Además, la palabra "llave" crea un doble anclaje ideal: hace referencia directa a las técnicas de rendición y al mismo tiempo posiciona a la fotografía como la llave maestra que abre la puerta a la memoria y al legado de este deporte.</p>
+            </section>
+
+            <section class="article-section">
+                <h2>Publico objetivo</h2>
+                
+                <div class="philosophy-section">
+                    <div class="text-content">
+                        <p>Sector Corporativo (B2B)
+Quiénes son: PyMEs, agencias, corporativos y gerentes de marketing.
+Qué buscan: Fotografía de producto, retratos ejecutivos, eventos institucionales y material para redes/web que proyecte profesionalismo.
+Sector Lucha Libre (Profesional y Amateur)
+Quiénes son: Promotores de arenas, organizadores de circuitos independientes y luchadores.
+Qué buscan: Cobertura de funciones en vivo (acción y ambiente) y sesiones de estudio para la construcción de su personaje (gimmick), carteles y redes sociales.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="related-articles">
+                <h2>Artículos o publicaciones relacionadas</h2>
+                <div class="cards-container">
+                    
+                    <div class="article-card">
+                        <img src="fotos/foto8.jpg" alt="Lucha libre en México">
+                        <div class="article-card-content">
+                            <h4>Lucha libre en México</h4>
+                        </div>
+                    </div>
+                    
+                    <div class="article-card">
+                        <img src="fotos/foto9.jpg" alt="Tipos de Luchadores">
+                        <div class="article-card-content">
+                            <h4>Tipos de Luchadores</h4>
+                        </div>
+                    </div>
+                    
+                    <div class="article-card">
+                        <a href="shop.html">
+                            <img src="fotos/foto7.jpg" alt="Funciones de lucha libre">
+                        </a>
+                        <div class="article-card-content">
+                            <h4>Funciones</h4>
+                            <p>Autor</p>
+                        </div>
+                    </div>
+                    
+                </div>
+            </section>
+
+        </article>
+    </main>
+
+        <footer class="footer-nav">
+        <div class="footer-col">
+            <h4>Llaves y Contra Llaves</h4>
+            <a href="https://www.facebook.com/LlavesYContraLlaves?locale=es_LA">Facebook</a>
+            <a href="shop.html">Tienda</a>
+            <a href="https://www.instagram.com/llavesycontrallaves/">Instagram</a>
+        </div>
+        <div class="footer-col">
+            <h4>Legal</h4>
+            <a href="#">Términos</a>
+            <a href="#">Política de privacidad</a>
+            <a href="#">Aviso legal</a>
+        </div>
+        <div class="footer-col">
+            <h4>Recursos</h4>
+            <a href="about.html">Preguntas frecuentes</a>
+            <a href="about.html">Soporte</a>
+            <a href="about.html">Contacto</a>
+        </div>
+        <div class="footer-col">
+            <h4>Social</h4>
+            <p>Iconos...</p> 
+        </div>
+    </footer>
+</body>
+</html>

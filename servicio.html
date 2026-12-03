@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agendar Servicio | Llaves y Contrallaves</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700;800;900&family=Montserrat:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rojo-principal: #b20612;
+            --rojo-secundario: #ED1E79;
+            --negro-rayo: #000000;
+            --gris-oscuro: #111111;
+            --blanco-mistico: #FFFFFF;
+            --gris-claro: #f4f4f4;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: #222;
+            line-height: 1.6;
+            background-color: var(--gris-claro);
+        }
+
+        h1, h2, h3, h4, .logo a {
+            font-family: 'League Spartan', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 5%;
+            background: linear-gradient(135deg, var(--negro-rayo) 0%, var(--rojo-principal) 100%);
+            color: var(--blanco-mistico);
+            border-bottom: 4px solid var(--negro-rayo);
+        }
+
+        .logo a {
+            font-weight: 900;
+            font-size: 2.2em;
+            color: var(--blanco-mistico);
+            text-decoration: none;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 0px var(--negro-rayo);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--blanco-mistico);
+            font-weight: 600;
+            font-size: 0.95em;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--rojo-secundario);
+        }
+
+        .cta-button {
+            background-color: var(--negro-rayo);
+            color: var(--blanco-mistico);
+            padding: 9px 20px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 700;
+            text-transform: uppercase;
+            border: 2px solid var(--negro-rayo);
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background-color: var(--blanco-mistico);
+            color: var(--rojo-principal);
+            border-color: var(--blanco-mistico);
+        }
+
+        /* Hero / Encabezado de Agenda */
+        .booking-hero {
+            background-color: var(--negro-rayo);
+            color: var(--blanco-mistico);
+            padding: 50px 5%;
+            text-align: center;
+            border-bottom: 5px solid var(--rojo-principal);
+        }
+
+        .booking-hero h1 {
+            font-size: 3.2em;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+
+        .booking-hero p {
+            font-size: 1.1em;
+            color: #e0e0e0;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Contenedor Principal */
+        .booking-container {
+            max-width: 1150px;
+            margin: 50px auto 70px auto;
+            padding: 0 5%;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 40px;
+            align-items: flex-start;
+        }
+
+        /* Formulario de Agendamiento */
+        .booking-form-card {
+            background-color: var(--blanco-mistico);
+            padding: 35px;
+            border: 3px solid var(--negro-rayo);
+            border-top: 6px solid var(--rojo-principal);
+            border-radius: 6px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .booking-form-card h2 {
+            font-size: 2em;
+            color: var(--negro-rayo);
+            margin-bottom: 25px;
+            border-bottom: 2px solid var(--rojo-principal);
+            padding-bottom: 8px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 18px;
+        }
+
+        .form-row .form-group {
+            margin-bottom: 0;
+        }
+
+        .form-group label {
+            font-family: 'League Spartan', sans-serif;
+            font-size: 1em;
+            font-weight: 800;
+            color: var(--negro-rayo);
+            margin-bottom: 7px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        input[type="time"],
+        select,
+        textarea {
+            padding: 12px;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.95em;
+            background-color: #fff;
+            transition: border-color 0.25s ease;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--rojo-principal);
+        }
+
+        textarea {
+            height: 110px;
+            resize: vertical;
+        }
+
+        .btn-agendar {
+            width: 100%;
+            background-color: var(--rojo-principal);
+            color: var(--blanco-mistico);
+            border: 2px solid var(--rojo-principal);
+            padding: 15px 30px;
+            font-family: 'League Spartan', sans-serif;
+            font-size: 1.25em;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-agendar:hover {
+            background-color: var(--negro-rayo);
+            border-color: var(--negro-rayo);
+        }
+
+        /* Tarjeta Lateral de Resumen y Paquetes */
+        .summary-card {
+            background-color: var(--negro-rayo);
+            color: var(--blanco-mistico);
+            padding: 30px;
+            border-radius: 6px;
+            border-top: 6px solid var(--rojo-principal);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .summary-card h3 {
+            font-size: 1.7em;
+            color: var(--blanco-mistico);
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--rojo-principal);
+            padding-bottom: 8px;
+        }
+
+        .service-item {
+            padding: 14px 0;
+            border-bottom: 1px solid #2b2b2b;
+        }
+
+        .service-item:last-of-type {
+            border-bottom: none;
+        }
+
+        .service-item h4 {
+            color: var(--rojo-principal);
+            font-size: 1.15em;
+            margin-bottom: 4px;
+        }
+
+        .service-item p {
+            font-size: 0.88em;
+            color: #cccccc;
+            margin-bottom: 5px;
+        }
+
+        .service-item span {
+            font-family: 'League Spartan', sans-serif;
+            font-weight: 800;
+            font-size: 1.1em;
+            color: var(--blanco-mistico);
+        }
+
+        .info-box {
+            margin-top: 25px;
+            background-color: #161616;
+            padding: 16px;
+            border-left: 4px solid var(--rojo-secundario);
+            font-size: 0.88em;
+            color: #e0e0e0;
+        }
+
+        /* Footer */
+        .main-footer {
+            background-color: var(--gris-oscuro);
+            color: var(--blanco-mistico);
+            padding: 45px 5% 25px 5%;
+            font-size: 0.9em;
+            border-top: 5px solid var(--rojo-principal);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px;
+            max-width: 1150px;
+            margin: 0 auto 25px auto;
+        }
+
+        .footer-col h4 {
+            color: var(--rojo-principal);
+            font-size: 1.15em;
+            margin-bottom: 12px;
+        }
+
+        .footer-col p,
+        .footer-col a {
+            color: #cccccc;
+            margin-bottom: 8px;
+            text-decoration: none;
+            display: block;
+        }
+
+        .footer-col a:hover {
+            color: var(--blanco-mistico);
+        }
+
+        .footer-bottom {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding-top: 20px;
+            border-top: 1px solid #222;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85em;
+            color: #999;
+        }
+
+        .social-links a {
+            color: var(--blanco-mistico);
+            margin-right: 15px;
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .social-links a:hover {
+            color: var(--rojo-principal);
+        }
+
+        @media (max-width: 850px) {
+            .booking-container {
+                grid-template-columns: 1fr;
+            }
+            .form-row {
+                flex-direction: column;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo"><a href="index.html">LCL</a></div>
+        <nav>
+            <a href="index.html">Inicio</a>
+            <a href="articulo.html">Historia</a>
+            <a href="shop.html">Servicios y Merch</a>
+            <a href="about.html">Contacto</a>
+            <a href="carrito.html" class="cta-button">Carrito</a>
+        </nav>
+    </header>
+
+    <section class="booking-hero">
+        <h1>Agenda tu Sesión o Cobertura</h1>
+        <p>Reserva fecha en el cuadrilátero, estudio fotográfico o locación empresarial. Selecciona tu servicio y asegura tu lugar.</p>
+    </section>
+
+    <main class="booking-container">
+
+        <!-- Formulario para Agendar -->
+        <div class="booking-form-card">
+            <h2>Datos de Reservación</h2>
+            <form action="carrito.html" method="get">
+                
+                <div class="form-group">
+                    <label for="servicio">Tipo de Servicio</label>
+                    <select id="servicio" name="servicio" required>
+                        <option value="">-- Selecciona un paquete o cobertura --</option>
+                        <option value="funcion-estelar">Cobertura en Ring: Paquete Función Estelar ($4,500)</option>
+                        <option value="sesion-gimmick">Sesión para Luchadores: Estudio "Gimmick" ($1,800)</option>
+                        <option value="retrato-ejecutivo">Fotografía Corporativa: Pack Retrato Ejecutivo ($2,200)</option>
+                        <option value="evento-b2b">Fotografía Corporativa: Cobertura Evento Empresarial ($3,800)</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nombre">Nombre o Promotora / Empresa</label>
+                        <input type="text" id="nombre" name="nombre" placeholder="Ej. Arena López Mateos / Juan Pérez" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="telefono">Teléfono / WhatsApp</label>
+                        <input type="tel" id="telefono" name="telefono" placeholder="55 0000 0000" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="correo">Correo Electrónico</label>
+                    <input type="email" id="correo" name="correo" placeholder="correo@ejemplo.com" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="fecha">Fecha del Evento o Sesión</label>
+                        <input type="date" id="fecha" name="fecha" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="hora">Hora de Inicio Aproximada</label>
+                        <input type="time" id="hora" name="hora" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="ubicacion">Sede o Locación</label>
+                    <input type="text" id="ubicacion" name="ubicacion" placeholder="Nombre de la arena, estudio o dirección corporativa" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="detalles">Detalles de la Función o Requerimientos Especiales</label>
+                    <textarea id="detalles" name="detalles" placeholder="Cuéntanos cuántas luchas son, si requieres iluminación especial, entrega urgente o enfoque para cartel promocional..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-agendar">Confirmar Fecha y Agendar</button>
+            </form>
+        </div>
+
+        <!-- Columna Derecha: Guía de Servicios -->
+        <aside class="summary-card">
+            <h3>Nuestros Servicios</h3>
+
+            <div class="service-item">
+                <h4>Cobertura en Ring</h4>
+                <p>Fotografía a nivel de lona, lances, llaves y ambiente de grada para funciones profesionales e independientes.</p>
+                <span>Desde $4,500 MXN</span>
+            </div>
+
+            <div class="service-item">
+                <h4>Sesiones para Luchadores</h4>
+                <p>Retrato dramático en estudio para potenciar tu máscara, equipo, carteles y presencia en redes.</p>
+                <span>Desde $1,800 MXN</span>
+            </div>
+
+            <div class="service-item">
+                <h4>Fotografía Corporativa</h4>
+                <p>Retratos ejecutivos, producto y cobertura institucional con limpieza y precisión visual.</p>
+                <span>Desde $2,200 MXN</span>
+            </div>
+
+            <div class="info-box">
+                <strong>¿Cómo funciona el apartado?</strong><br>
+                Al enviar tu solicitud verificamos disponibilidad de agenda en menos de 24 horas y te enviamos la confirmación oficial para bloquear tu fecha.
+            </div>
+        </aside>
+
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Llaves y Contrallaves</h4>
+                <p>Fotografía de lucha libre y comunicación visual corporativa.</p>
+                <p>Ciudad de México y Área Metropolitana.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Navegación</h4>
+                <a href="index.html">Inicio</a>
+                <a href="shop.html">Servicios y Merch</a>
+                <a href="articulo.html">Nuestra Historia</a>
+                <a href="about.html">Acerca de Mí</a>
+            </div>
+            <div class="footer-col">
+                <h4>Contacto Directo</h4>
+                <p>+52 55-0000-0000</p>
+                <p>contacto@llavesycontrallaves.com</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="social-links">
+                <a href="#">fb</a>
+                <a href="#">ig</a>
+                <a href="#">yt</a>
+                <a href="#">tk</a>
+            </div>
+            <p>© 2026 Llaves y Contrallaves. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

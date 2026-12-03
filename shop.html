@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda | Llaves y Contrallaves</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700;800;900&family=Montserrat:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rojo-principal: #b20612;
+            --rojo-secundario: #ED1E79;
+            --negro-rayo: #000000;
+            --gris-oscuro: #111111;
+            --blanco-mistico: #FFFFFF;
+            --gris-claro: #f4f4f4;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #222;
+            line-height: 1.6;
+            background-color: var(--blanco-mistico);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'League Spartan', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        header {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 20px 5%;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0) 100%);
+            position: absolute;
+            width: 90%;
+            z-index: 10;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--blanco-mistico);
+            font-weight: 600;
+            font-size: 0.95em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--rojo-secundario);
+        }
+
+        .cta-button {
+            background-color: var(--rojo-principal);
+            color: var(--blanco-mistico);
+            padding: 9px 20px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 700;
+            text-transform: uppercase;
+            border: 2px solid var(--rojo-principal);
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background-color: var(--negro-rayo);
+            border-color: var(--blanco-mistico);
+        }
+
+        .shop-hero {
+            height: 460px; 
+            background-image: url('hero_lucha.jpg'); 
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: var(--blanco-mistico);
+            text-align: center;
+            position: relative;
+            border-bottom: 5px solid var(--rojo-principal);
+        }
+
+        .shop-hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.78) 0%, rgba(178, 6, 18, 0.55) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 5;
+            padding: 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.8em;
+            font-weight: 900;
+            margin: 0;
+            text-shadow: 3px 3px 0px var(--negro-rayo);
+            letter-spacing: 2px;
+        }
+
+        .hero-content p {
+            font-size: 1.2em;
+            font-style: italic;
+            margin: 8px 0 25px 0;
+            color: #f0f0f0;
+        }
+
+        .hero-content .button-primary {
+            background-color: var(--rojo-principal);
+            color: var(--blanco-mistico);
+            padding: 13px 32px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-family: 'League Spartan', sans-serif;
+            font-size: 1.1em;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 2px solid var(--blanco-mistico);
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .hero-content .button-primary:hover {
+            background-color: var(--negro-rayo);
+            transform: translateY(-2px);
+        }
+
+        .category-sections {
+            padding: 60px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .category-block {
+            display: flex;
+            gap: 35px;
+            align-items: center;
+            margin-bottom: 45px;
+            padding: 25px;
+            background-color: var(--gris-claro);
+            border: 3px solid var(--negro-rayo);
+            border-left: 8px solid var(--rojo-principal);
+            border-radius: 6px;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .category-block:hover {
+            transform: translateY(-3px);
+        }
+
+        .category-block .image-container {
+            flex: 1;
+            max-width: 40%;
+            border: 4px solid var(--negro-rayo);
+            outline: 3px solid var(--rojo-principal);
+            outline-offset: 3px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .category-block img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .category-block .text-content,
+        .category-block .carrito\.html {
+            flex: 2;
+        }
+
+        .category-block h2 {
+            margin-top: 0;
+            font-size: 2.1em;
+            color: var(--rojo-principal);
+            border-bottom: 2px solid var(--negro-rayo);
+            display: inline-block;
+            padding-bottom: 4px;
+        }
+
+        .category-block p {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .category-block .button-primary {
+            background-color: var(--negro-rayo);
+            color: var(--blanco-mistico);
+            padding: 11px 24px;
+            text-decoration: none;
+            border-radius: 4px;
+            margin-right: 10px;
+            display: inline-block;
+            font-family: 'League Spartan', sans-serif;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: background-color 0.3s ease;
+        }
+
+        .category-block .button-primary:hover {
+            background-color: var(--rojo-principal);
+        }
+
+        .category-block .button-secondary {
+            background-color: var(--blanco-mistico);
+            color: var(--negro-rayo);
+            padding: 9px 22px;
+            text-decoration: none;
+            border-radius: 4px;
+            border: 2px solid var(--negro-rayo);
+            display: inline-block;
+            font-family: 'League Spartan', sans-serif;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+        }
+
+        .category-block .button-secondary:hover {
+            background-color: var(--negro-rayo);
+            color: var(--blanco-mistico);
+        }
+
+        .featured-products-section {
+            padding: 50px 5% 70px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+            border-top: 3px solid var(--negro-rayo);
+        }
+
+        .featured-products-section h1 {
+            text-align: left;
+            margin-bottom: 35px;
+            font-size: 2.5em;
+            color: var(--negro-rayo);
+            border-left: 6px solid var(--rojo-principal);
+            padding-left: 15px;
+        }
+
+        .top-row-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr; 
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .rx7-card {
+            grid-column: 1 / 2;
+            position: relative;
+            border: 4px solid var(--negro-rayo);
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+        }
+
+        .rx7-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .rx7-card-details {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            color: var(--blanco-mistico);
+            background-color: rgba(0, 0, 0, 0.85);
+            border-left: 6px solid var(--rojo-principal);
+            padding: 18px 22px;
+            border-radius: 4px;
+        }
+
+        .rx7-card-details h4 {
+            margin: 0 0 5px 0;
+            font-size: 1.6em;
+            color: var(--blanco-mistico);
+        }
+
+        .rx7-card-details p {
+            margin: 0 0 8px 0;
+            color: #e0e0e0;
+        }
+
+        .rx7-card-details strong {
+            font-family: 'League Spartan', sans-serif;
+            font-size: 1.4em;
+            color: var(--rojo-principal);
+        }
+
+        .small-products-column {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        /* Tarjeta de Producto (general) */
+        .product-card {
+            background-color: var(--blanco-mistico);
+            border: 2px solid var(--negro-rayo);
+            border-top: 5px solid var(--rojo-principal);
+            border-radius: 10px;
+            overflow: hidden;
+            text-align: left;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.16);
+        }
+
+        .product-card-img-container {
+            width: 100%;
+            height: 360px; 
+            overflow: hidden;
+            border-bottom: 2px solid var(--negro-rayo);
+        }
+
+        .product-card-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .product-card-content {
+            padding: 16px;
+        }
+
+        .product-card-content h4 {
+            margin: 0 0 6px 0;
+            font-size: 1.30em;
+            color: var(--negro-rayo);
+        }
+
+        .product-card-content p {
+            margin: 5px 0 10px 0;
+            font-size: 0.9em;
+            color: #444;
+        }
+
+        .product-card-content strong {
+            font-family: 'League Spartan', sans-serif;
+            color: var(--rojo-principal);
+            font-size: 1.35em;
+            display: inline-block;
+        }
+
+        .bottom-row-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr); 
+            gap: 25px;
+        }
+        
+        .main-footer {
+            background-color: var(--gris-oscuro); 
+            color: var(--blanco-mistico);
+            padding: 50px 5% 30px 5%;
+            font-size: 0.9em;
+            border-top: 5px solid var(--rojo-principal);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr); 
+            gap: 35px;
+            max-width: 1200px;
+            margin: 0 auto 20px auto;
+        }
+
+        .footer-section h4 {
+            color: var(--rojo-principal);
+            font-size: 1.15em;
+            margin-bottom: 15px;
+        }
+
+        .footer-section p, .footer-section a, .footer-section li {
+            color: #cccccc;
+            margin-bottom: 8px;
+            text-decoration: none;
+            display: block;
+        }
+
+        .footer-section ul {
+            padding-left: 18px;
+            margin: 0;
+        }
+
+        .footer-section li {
+            display: list-item;
+        }
+
+        .footer-section a:hover {
+            color: var(--blanco-mistico);
+        }
+
+        @media (max-width: 900px) {
+            .top-row-grid {
+                grid-template-columns: 1fr;
+            }
+            .bottom-row-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .category-block {
+                flex-direction: column;
+            }
+            .category-block .image-container {
+                max-width: 100%;
+            }
+            .bottom-row-grid, .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="about.html">Contactos</a>
+            <a href="articulo.html">Nosotros</a>
+            <a href="index.html">Inicio</a>
+            <a href="#" class="cta-button">Carrito</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="shop-hero">
+            <div class="hero-content">
+                <p>La fuerza del ring, la precisión de tu marca.</p>
+                <h1>Llaves y Contrallaves</h1>
+                <a href="servicio.html" class="button-primary">Agendar</a>
+            </div>
+        </section>
+
+        <section class="category-sections">
+            
+            <div class="category-block">
+                <div class="image-container">
+                    <img src="fotos/foto11.jpg" alt="Cobertura fotográfica de lucha libre en vivo">
+                </div>
+                <div class="text-content">
+                    <h2>Cobertura en Ring</h2>
+                    <p>Inmortalizamos cada lance, cada llave y la emoción del público desde primera fila. Cobertura fotográfica de alto impacto para funciones profesionales, arenas independientes y eventos especiales del pancracio.</p>
+                    <a href="servicio.html" class="button-primary">Contratar</a>
+                    <a href="carrito.html" class="button-secondary">Agregar al carrito</a>
+                </div>
+            </div>
+            
+      <div class="category-block">
+    <div class="text-content">
+        <h2>Sesiones para Luchadores</h2>
+        <p>Tu personaje merece verse tan grande en foto como arriba del cuadrilátero. Sesiones de estudio y retrato dramático diseñadas para potenciar tu máscara, equipo, carteles promocionales y redes sociales.</p>
+        <a href="servicio1.html" class="button-primary">Contratar</a>
+        <a href="carrito.html" class="button-secondary">Agregar al carrito</a>
+    </div>
+    <div class="image-container">
+        <img src="fotos/1.jpg" alt="Sesión de estudio de luchador enmascarado">
+    </div>
+</div>
+            
+            <div class="category-block">
+                <div class="image-container">
+                    <img src="fotos/2.jpg" alt="Fotografía corporativa y retratos ejecutivos">
+                </div>
+                <div class="text-content">
+                    <h2>Fotografía Corporativa</h2>
+                    <p>Imágenes limpias, estratégicas y profesionales que elevan el valor de tu negocio. Retratos ejecutivos, fotografía de producto y cobertura de eventos empresariales con ejecución visual impecable.</p>
+                    <a href="servicio3.html" class="button-primary">Contratar</a>
+                    <a href="carrito.html" class="button-secondary">Agregar al carrito</a>
+                </div>
+            </div>
+
+        </section>
+        
+        <section class="featured-products-section">
+            <h1>Paquetes y Merch Oficial</h1>
+
+            <div class="top-row-grid">
+                
+                <div class="rx7-card">
+                    <img src="fotos/_ (27).jpeg" alt="Cobertura estelar completa de función de lucha libre">
+                    <div class="rx7-card-details">
+                        <h4>Paquete Función Estelar</h4>
+                        <p>Cobertura completa de cartelera + entrega digital en alta resolución</p>
+                        <strong>$4,500</strong>
+                    </div>
+                </div>
+
+                <div class="small-products-column">
+                    
+                    <div class="product-card">
+    <a href="playera-worst-heel.html" style="display: block; text-decoration: none; color: inherit;">
+        <div class="product-card-img-container">
+            <img src="fotos/imagen.png" alt="Playera edición limitada satirical wrestling">
+        </div>
+        <div class="product-card-content">
+            <h4>Playera "The Worst Heel in History"</h4>
+            <p>Algodón pesado, estampado serigráfico edición especial.</p>
+            <strong>$450</strong>
+        </div>
+    </a>
+</div>
+                    
+                   <div class="product-card">
+    <a href="playera-worst-heel.html" style="display: block; text-decoration: none; color: inherit;">
+        <div class="product-card-img-container">
+            <img src="fotos/imagen2.png" alt="Playera edición limitada satirical wrestling">
+        </div>
+        <div class="product-card-content">
+            <h4>Playera "The Worst Heel in History"</h4>
+            <p>Algodón pesado, estampado serigráfico edición especial.</p>
+            <strong>$450</strong>
+        </div>
+    </a>
+</div>
+
+                </div>
+            </div>
+            
+            <div class="bottom-row-grid">
+                
+                <div class="product-card">
+                    <div class="product-card-img-container">
+                        <img src="fotos/foto10.jpg" alt="Paquete de retrato ejecutivo corporativo">
+                    </div>
+                    <div class="product-card-content">
+                        <h4>Pack Retrato Ejecutivo</h4>
+                        <p>Sesión en oficina o estudio para directivos y equipos.</p>
+                        <strong>$2,200</strong>
+                    </div>
+                </div>
+
+                <div class="product-card">
+    <a href="playera-sin-mascara.html" style="display: block; text-decoration: none; color: inherit;">
+        <div class="product-card-img-container">
+            <img src="fotos/imagen3.jpg" alt="Playera oficial Llaves y Contrallaves">
+        </div>
+        <div class="product-card-content">
+            <h4>Playera Oficial "Sin Máscara No Hay Honor"</h4>
+            <p>Corte urbano en color Negro Rayo con tinta Rojo Diablo.</p>
+            <strong>$420</strong>
+        </div>
+    </a>
+</div>
+                </div>
+<div class="product-card">
+    <div class="product-card-img-container">
+        <a href="print-entre-cuerdas.html">
+            <img src="fotos/IMG_8797.PNG" alt="Fotografía impresa de lucha libre enmarcada">
+        </a>
+    </div>
+    <div class="product-card-content">
+        <h4>Print Coleccionable "Entre Cuerdas"</h4>
+        <p>Impresión fine art de alto contraste lista para enmarcar.&nbsp;</p>
+        <strong>$650</strong>
+    </div>
+</div>
+                <div class="product-card">
+                    <div class="product-card-img-container">
+                        <img src="fotos/La Parka.jpeg" alt="Cobertura fotográfica de evento empresarial">
+                    </div>
+                    <div class="product-card-content">
+                        <h4>Cobertura Evento Corporativo</h4>
+                        <p>Documentación visual profesional para lanzamientos y congresos.</p>
+                        <p>&nbsp;</p>
+                        <strong>$3,800</strong>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+    
+    <footer class="main-footer">
+        <div class="footer-grid">
+            
+            <div class="footer-section">
+                <h4>Ubicación</h4>
+                <p>Ciudad de México y Área Metropolitana</p>
+                <p>Cobertura en arenas locales, nacionales y locaciones corporativas</p>
+                <p>Estudio fotográfico bajo cita previa</p>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Contactos</h4>
+                <p>+52 55-0000-0000</p>
+                <p>contacto@llavesycontrallaves.com</p>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Políticas de privacidad</h4>
+                <a href="#">Lee aquí nuestra política de cookies.</a>
+                <a href="#">Política de reprogramación y reembolsos.</a>
+                <a href="#">Nuestras políticas respecto a derechos de imagen y protección de datos.</a>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Política de entregas y envíos</h4>
+                <p>Entregamos material digital editado y mercancía oficial a todo el país.</p>
+                <ul>
+                    <li>Entrega de galerías digitales en 2-3 días hábiles.</li>
+                    <li>Envíos nacionales de mercancía oficial.</li>
+                    <li>Empaquetado seguro para prints y piezas de colección.</li>
+                </ul>
+            </div>
+
+        </div>
+    </footer>
+
+</body>
+</html>
